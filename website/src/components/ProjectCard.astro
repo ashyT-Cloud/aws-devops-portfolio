@@ -1,0 +1,94 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+  technologies: string[];
+  url: string;
+}
+
+const {
+  title,
+  category,
+  description,
+  technologies,
+  url
+} = Astro.props;
+---
+
+<article class="project">
+  <p class="category">{category}</p>
+
+  <h3>{title}</h3>
+
+  <p class="description">{description}</p>
+
+  <div class="technologies">
+    {technologies.map(tech => (
+      <span>{tech}</span>
+    ))}
+  </div>
+
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`View ${title} repository`}
+  >
+    View repository ↗
+  </a>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+  }
+
+  .project:hover {
+    border-color: var(--accent);
+  }
+
+  .category {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-family: monospace;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    margin: 14px 0;
+  }
+
+  .description {
+    color: var(--muted);
+    flex-grow: 1;
+  }
+
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 20px 0 28px;
+  }
+
+  .technologies span {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+
+  a {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+</style>

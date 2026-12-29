@@ -1,11 +1,188 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Ashish Thakur | Cloud & DevOps"
+  description="Explore Ashish Thakur's hands-on work in AWS,
+  infrastructure automation, Kubernetes, CI/CD and DevOps."
+>
+  <header class="container">
+    <nav>
+      <a href="/" class="brand">ashish<span>.</span></a>
+
+      <a
+        href="https://github.com/ashyT-Cloud"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">CLOUD · DEVOPS · INFRASTRUCTURE</p>
+
+      <h1>
+        Building infrastructure.
+        <span>Automating possibilities.</span>
+      </h1>
+
+      <p class="intro">
+        I'm Ashish Thakur, an aspiring Cloud and DevOps Engineer
+        building secure, scalable and automated infrastructure
+        through hands-on engineering projects.
+      </p>
+
+      <div class="actions">
+        <a
+          class="primary-button"
+          href="#projects"
+          #target="_blank"
+          #rel="noopener noreferrer"
+        >
+          Explore my work ↓
+        </a>
+      </div>
+
+      <p class="availability">
+        <span></span> Open to Cloud and DevOps opportunities
+      </p>
+    </section>
+    <section id="projects" class="projects-section">
+  <div class="section-heading">
+    <h2>Selected engineering projects</h2>
+
+    <p>
+      Hands-on implementations of cloud infrastructure,
+      automation and deployment workflows.
+    </p>
+  </div>
+
+  <div class="projects-grid">
+    {projects.map(project => (
+      <ProjectCard {...project} />
+    ))}
+  </div>
+</section>
+  </main>
+</BaseLayout>
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.06em;
+  }
+
+  .brand span,
+  .eyebrow {
+    color: var(--accent);
+  }
+
+  .hero {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 80px;
+  }
+
+  .eyebrow {
+    font-family: monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    max-width: 1050px;
+    font-size: clamp(2.8rem, 7vw, 6.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.06em;
+    margin: 20px 0 28px;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--muted);
+  }
+
+  .intro {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 1.15rem;
+    margin-bottom: 32px;
+  }
+
+  .primary-button {
+    display: inline-flex;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: var(--background);
+    font-weight: 650;
+    border-radius: 8px;
+  }
+
+  .primary-button:hover {
+    background: #a7f3d0;
+  }
+
+  .availability {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .availability span {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .projects-section {
+    padding-block: 64px 100px;
+  }
+
+  .section-heading {
+    margin-bottom: 36px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-heading p {
+    color: var(--muted);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
