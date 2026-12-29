@@ -5,6 +5,7 @@ interface Props {
   description: string;
   technologies: string[];
   url: string;
+  slug: string;
 }
 
 const {
@@ -12,7 +13,8 @@ const {
   category,
   description,
   technologies,
-  url
+  url,
+  slug
 } = Astro.props;
 ---
 
@@ -28,6 +30,14 @@ const {
       <span>{tech}</span>
     ))}
   </div>
+
+  <a
+    class="case-study-link"
+    href={`/projects/${slug}/`}
+  >
+    Read case study →
+  </a>
+
 
   <a
     href={url}
