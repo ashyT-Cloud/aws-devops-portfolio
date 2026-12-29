@@ -1,0 +1,66 @@
+<header class="site-header">
+  <nav class="container" aria-label="Main navigation">
+    <a href="/" class="brand">ashish<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="/#projects">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+
+      <a
+        href="https://github.com/ashyT-Cloud"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 22px;
+    gap: 20px;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.06em;
+  }
+
+  .brand span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-links {
+      gap: 18px;
+    }
+  }
+</style>

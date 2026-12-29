@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
+import Header from '../components/Header.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
 ---
 
 <BaseLayout
@@ -9,19 +12,7 @@ import { projects } from '../data/projects';
   description="Explore Ashish Thakur's hands-on work in AWS,
   infrastructure automation, Kubernetes, CI/CD and DevOps."
 >
-  <header class="container">
-    <nav>
-      <a href="/" class="brand">ashish<span>.</span></a>
-
-      <a
-        href="https://github.com/ashyT-Cloud"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub ↗
-      </a>
-    </nav>
-  </header>
+  <header />
 
   <main class="container">
     <section class="hero">
@@ -69,6 +60,9 @@ import { projects } from '../data/projects';
     ))}
   </div>
 </section>
+  <SkillsSection />
+
+  <ContactSection />
   </main>
 </BaseLayout>
 
@@ -93,7 +87,7 @@ import { projects } from '../data/projects';
   }
 
   .hero {
-    min-height: 65vh;
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
