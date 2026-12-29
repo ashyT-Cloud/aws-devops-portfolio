@@ -1,0 +1,53 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate and build portfolio
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          node-dependency-path: website/package-lock.json
+
+      - name: Install dependecies
+        run: npm ci
+
+      - name: Run type checking
+        run: npm run check
+
+      - name: Build portfolio
+        run: npm run build
+
+      - name: Verify build outputs
+        run: |
+          test -s dist/index.html
+          test -s dist/projects/autonomous-self-healing-platform/index.html
+          test -s dist/projects/aws-production-infrastructure/index.html
+          test -s dist/projects/fittrack-kubernetes/index.html
+          test -s dist/projects/deployment-strategies/index.html
+          echo "All required pages generated successfully." 
