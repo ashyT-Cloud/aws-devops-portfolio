@@ -127,15 +127,42 @@ jobs:
 
       - name: Production smoke tests
         run: |
-          curl --fail --silent --show-error \
-            "$PORTFOLIO_URL/" > /dev/null
+          set -euo pipefail
 
-          curl --fail --silent --show-error \
-            "$PORTFOLIO_URL/projects/fittrack-kubernetes/" > /dev/null
+          check_status() {
+            local url="$1"
+            local expected="$2"
+            local status
 
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://$S3_BUCKET.s3.us-east-1.amazonaws.com/index.html")
+            status=$(curl -sS \
+              --connect-timeout 10 \
+              --max-time 30 \
+              --retry 1 \
+              --retry-delay 2 \
+              -o /dev/null \
+              -w "%{http_code}" \
+              "$url")
 
-          test "$STATUS" = "403"
+            echo "$url -> HTTP $status"
 
-          echo "Production smoke tests passed."
+            if [ "$status" != "$expected" ]; then
+              echo "FAIL: Expected HTTP $expected"
+              return 1
+            fi
+          }
+
+          check_status "$PORTFOLIO_URL/" 200
+
+          check_status "$PORTFOLIO_URL/projects/fittrack-kubernetes/" 200
+
+          check_status "$PORTFOLIO_URL/projects/autonomous-self-healing-platform/" 200
+
+          check_status "$PORTFOLIO_URL/projects/aws-production-infrastructure/" 200
+
+          check_status "$PORTFOLIO_URL/projects/deployment-strategies/" 200
+
+          check_status "${PORTFOLIO_URL/https:/http:}/" 301
+
+          check_status "https://$S3_BUCKET.s3.us-east-1.amazonaws.com/index.html" 403
+
+          echo "All production verification tests passed."
