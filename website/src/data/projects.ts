@@ -1,4 +1,49 @@
 export const projects = [
+
+  {
+    slug: "secure-aws-portfolio",
+    title: "Secure AWS Portfolio & CI/CD Platform",
+    category: "Cloud Security & DevOps",
+
+    description:
+      "A live portfolio deployed on AWS using private S3 storage, CloudFront OAC, Terraform and automated GitHub Actions deployment with OIDC authentication.",
+
+    technologies: [
+      "AWS", "S3", "CloudFront", "Terraform",
+      "GitHub Actions", "IAM", "OIDC", "Astro"
+    ],
+
+    url: "https://github.com/ashyT-Cloud/aws-devops-portfolio",
+
+    objective:
+      "Design and operate a secure, cost-conscious portfolio website without purchasing a custom domain or maintaining application servers.",
+
+    architecture: [
+      "Visitors",
+      "CloudFront — HTTPS & OAC",
+      "Private S3 Origin"
+    ],
+
+    implementation: [
+      "Provisioned AWS infrastructure using Terraform.",
+      "Restricted public S3 access through Origin Access Control and bucket policies.",
+      "Implemented HTTPS redirection, HSTS and browser security headers.",
+      "Configured CloudFront Functions for clean URL routing.",
+      "Built automated CI/CD pipelines using GitHub Actions.",
+      "Implemented OIDC authentication without permanent AWS credentials in GitHub.",
+      "Configured scoped IAM permissions and automated production smoke tests."
+    ],
+
+    verification: [
+      "Verified successful HTTPS responses.",
+      "Confirmed HTTP-to-HTTPS redirection.",
+      "Verified direct public S3 access returns 403 Forbidden.",
+      "Confirmed AES256 encryption and S3 object versioning.",
+      "Validated automated deployment and CloudFront cache invalidation.",
+      "Successfully executed production smoke tests."
+    ]
+  },
+
   {
     slug: "autonomous-self-healing-platform",
     title: "Autonomous Self-Healing Platform",
