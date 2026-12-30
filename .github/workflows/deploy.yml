@@ -1,0 +1,141 @@
+name: Portfolio CD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".nvmrc"
+      - ".github/workflows/deploy.yml"
+
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run type checking
+        run: npm run check
+
+      - name: Build production website
+        run: npm run build
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: portfolio-dist
+          path: website/dist/
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to AWS
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      PORTFOLIO_URL: ${{ vars.PORTFOLIO_URL }}
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: portfolio-dist
+          path: dist
+
+      - name: Verify deployment artifact
+        run: test -f dist/index.html
+
+      - name: Authenticate to AWS using OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-session-name: portfolio-deploy-${{ github.run_id }}
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Upload static assets
+        run: |
+          aws s3 sync dist/ "s3://$S3_BUCKET/" \
+            --exclude "*.html" \
+            --cache-control "public,max-age=86400"
+
+      - name: Upload HTML pages
+        run: |
+          aws s3 sync dist/ "s3://$S3_BUCKET/" \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "public,max-age=0,must-revalidate"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" \
+            --query 'Invalidation.Id' \
+            --output text)
+
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --id "$INVALIDATION_ID"
+
+      - name: Production smoke tests
+        run: |
+          curl --fail --silent --show-error \
+            "$PORTFOLIO_URL/" > /dev/null
+
+          curl --fail --silent --show-error \
+            "$PORTFOLIO_URL/projects/fittrack-kubernetes/" > /dev/null
+
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://$S3_BUCKET.s3.us-east-1.amazonaws.com/index.html")
+
+          test "$STATUS" = "403"
+
+          echo "Production smoke tests passed."
