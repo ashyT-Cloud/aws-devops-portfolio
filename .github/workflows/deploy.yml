@@ -165,4 +165,6 @@ jobs:
 
           check_status "https://$S3_BUCKET.s3.us-east-1.amazonaws.com/index.html" 403
 
+          check_status "$PORTFOLIO_URL/resume/Ashish_Thakur_Public_Resume.pdf" 200
+
           echo "All production verification tests passed."
