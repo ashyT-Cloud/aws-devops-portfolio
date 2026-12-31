@@ -167,4 +167,14 @@ jobs:
 
           check_status "$PORTFOLIO_URL/resume/Ashish_Thakur_Public_Resume.pdf" 200
 
+          check_status "$PORTFOLIO_URL/nonexistent-page/" 404
+
+          check_status "$PORTFOLIO_URL/robots.txt" 200
+
+          check_status "$PORTFOLIO_URL/sitemap-index.xml" 200
+
+          check_status "$PORTFOLIO_URL/favicon.svg" 200
+
+          check_status "$PORTFOLIO_URL/images/ashish-pp.webp" 200
+
           echo "All production verification tests passed."
