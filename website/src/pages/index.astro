@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
 import Header from '../components/Header.astro';
+import { projects } from '../data/projects';
+import AboutSection from '../components/AboutSection.astro';
 import SkillsSection from '../components/SkillsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 ---
@@ -12,36 +13,35 @@ import ContactSection from '../components/ContactSection.astro';
   description="Explore Ashish Thakur's hands-on work in AWS,
   infrastructure automation, Kubernetes, CI/CD and DevOps."
 >
-  <header />
+  <Header />
 
   <main class="container">
     <section class="hero">
       <p class="eyebrow">CLOUD · DEVOPS · INFRASTRUCTURE</p>
 
-      <h1>
-        Building infrastructure.
-        <span>Automating possibilities.</span>
-      </h1>
+     <h1>
+       Ashish Thakur.
+       <span>Building reliable infrastructure.</span>
+     </h1>
 
-      <p class="intro">
-        I'm Ashish Thakur, an aspiring Cloud and DevOps Engineer
-        building secure, scalable and automated infrastructure
-        through hands-on engineering projects.
-      </p>
+     <p class="intro">
+       Cloud and DevOps enthusiast focused on AWS, Linux,
+       infrastructure automation, container orchestration
+       and CI/CD. I build hands-on engineering projects
+       with an emphasis on security, reliability and automation.
+     </p>
 
       <div class="actions">
         <a
           class="primary-button"
           href="#projects"
-          #target="_blank"
-          #rel="noopener noreferrer"
-        >
+          >
           Explore my work ↓
         </a>
       </div>
 
       <p class="availability">
-        <span></span> Open to Cloud and DevOps opportunities
+        <span></span> Open to junior DevOps roles and internships
       </p>
     </section>
     <section id="projects" class="projects-section">
@@ -60,6 +60,7 @@ import ContactSection from '../components/ContactSection.astro';
     ))}
   </div>
 </section>
+  <AboutSection />
   <SkillsSection />
 
   <ContactSection />
