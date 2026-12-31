@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+---
+
+<BaseLayout
+  title="Page not found | Ashish Thakur"
+  description="The requested page could not be found."
+>
+  <Header />
+
+  <main class="container error-page">
+    <p class="error-code">404</p>
+
+    <h1>Page not found.</h1>
+
+    <p>
+      The page you're looking for doesn't exist
+      or may have been moved.
+    </p>
+
+    <a href="/">← Back to portfolio</a>
+  </main>
+</BaseLayout>
+
+<style>
+  .error-page {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .error-code {
+    color: var(--accent);
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 750;
+    line-height: 1;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  a {
+    margin-top: 24px;
+    color: var(--accent);
+  }
+</style>
+
