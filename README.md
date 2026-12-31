@@ -204,6 +204,24 @@ automatically stop spending.
 - Commit-SHA pinning for GitHub Actions
 - Additional production monitoring
 
+## Deployment Evidence
+
+### Portfolio Homepage
+
+![Portfolio homepage](docs/screenshots/portfolio-homepage.png)
+
+### Featured Engineering Projects
+
+![Featured projects](docs/screenshots/featured-projects.png)
+
+### Successful CI/CD Pipeline
+
+![CI/CD pipeline](docs/screenshots/cicd-pipeline-success.png)
+
+### Custom 404 Error Page
+
+![Custom error page](docs/screenshots/custom-404-page.png)
+
 ## Author
 
 **Ashish Thakur**
