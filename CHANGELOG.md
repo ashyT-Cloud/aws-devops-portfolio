@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-31
 
 ### Added
 - Responsive Astro portfolio website
@@ -19,3 +19,9 @@
 - Restricted IAM deployment role
 - HTTPS redirection and browser security headers
 - S3 encryption, versioning and public access protection
+
+### Known Issues
+
+- npm audit reports transitive build dependency vulnerabilities
+  in the Astro dependency tree. Upstream fixes and compatible
+  dependency updates remain to be evaluated.

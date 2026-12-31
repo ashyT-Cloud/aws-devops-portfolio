@@ -233,3 +233,10 @@ infrastructure automation and CI/CD.
 - LinkedIn: https://www.linkedin.com/in/ashish-thakur-132b00214/
 - Portfolio: https://d1t3d4nb1f9ae3.cloudfront.net
 
+## License
+
+The original software source code is licensed under MIT.
+Personal photographs, resume files, written personal content
+and other excluded assets are not covered by this license.
+
+See [LICENSE](LICENSE) for details.
