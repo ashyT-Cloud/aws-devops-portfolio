@@ -7,6 +7,10 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  'https://d1t3d4nb1f9ae3.cloudfront.net'
+);
 ---
 
 <!doctype html>
@@ -17,10 +21,25 @@ const { title, description } = Astro.props;
       name="viewport"
       content="width=device-width, initial-scale=1"
     />
+    <link rel="canonical" href={canonicalURL} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Ashish Thakur | DevOps" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090b10" />
-    <meta name="author" content="Ashish Thakur" />
-    <title>{title}</title>
+    <meta name="author" content="Ashish Thakur" /> 
+
+  <title>{title}</title>
   </head>
 
   <body>
