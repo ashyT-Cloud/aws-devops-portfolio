@@ -33,7 +33,7 @@ resource "aws_cloudfront_distribution" "portfolio" {
     viewer_protocol_policy = "redirect-to-https"
 
     allowed_methods = ["GET", "HEAD"]
-    cached_methods = ["GET", "HEAD"]
+    cached_methods  = ["GET", "HEAD"]
 
     compress = true
 
