@@ -1,0 +1,21 @@
+# Changelog
+
+## [Unreleased]
+
+### Added
+- Responsive Astro portfolio website
+- Five engineering project case studies
+- Terraform-managed AWS infrastructure
+- Private S3 origin and CloudFront OAC
+- GitHub Actions CI/CD with OIDC authentication
+- Automated production smoke tests
+- Professional profile and public resume
+- SEO metadata, sitemap and robots.txt
+- Custom favicon and floating profile portrait
+- Custom CloudFront 404 error responses
+- Architecture and security documentation
+
+### Security
+- Restricted IAM deployment role
+- HTTPS redirection and browser security headers
+- S3 encryption, versioning and public access protection
