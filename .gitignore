@@ -29,3 +29,6 @@ crash.*.log
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Windows metadata files
+*:Zone.Identifier
